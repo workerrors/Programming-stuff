@@ -1,0 +1,4 @@
+Had a problem where my results would loop a few times, figured out it was a scope issue - Indentation != scope of loops here
+
+Figured out an index value moves to the left if a previous one was removed
+
