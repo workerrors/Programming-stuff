@@ -1,6 +1,0 @@
-Had a problem where my results would loop a few times, figured out it was a scope issue - Indentation != scope of loops here
-
-Figured out an index value moves to the left if a previous one was removed
-
-Encountered the problem of my index moving to the left and my algo moving to the right at the same time
-Countered with --1 at the end so my index stays at the same spot while index moves left
