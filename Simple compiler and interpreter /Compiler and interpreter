@@ -23,7 +23,7 @@ int main() {
             std::vector<Tokens> tokenlist;  
 
 
-            std::string source = "15+3*7";
+            std::string source = "*5";
             
 
                 // Grab specified source code
@@ -92,7 +92,7 @@ int main() {
         for (size_t i = 0; i < tokenlist.size(); ++i) {
             if (tokenlist[i].value == "*") {
                 if (i > 0 && i + 1 < tokenlist.size())
-                ; 
+                
             {
                 // Looks at neighbouring values of * operator and calculates, then replaces
 
@@ -101,12 +101,13 @@ int main() {
                  auto right = std::stod(tokenlist[i + 1].value);
                  int result = left * right;
                 
-                 tokenlist.erase( tokenlist.begin() + (3));
-                 tokenlist.erase( tokenlist.begin() + (3));
+                 tokenlist.erase( tokenlist.begin() + (i));
+                 tokenlist.erase( tokenlist.begin() + (i));
                 
 
                  tokenlist[i - 1].value = std::to_string(result);
-
+                 
+                 --i;
                 
             }
 
@@ -126,11 +127,13 @@ int main() {
                  auto right = std::stod(tokenlist[i + 1].value);
                  int result = left + right;
 
-                 tokenlist.erase( tokenlist.begin() + (1));
-                 tokenlist.erase( tokenlist.begin() + (1));                
+                 tokenlist.erase( tokenlist.begin() + (i));
+                 tokenlist.erase( tokenlist.begin() + (i));                
 
 
                  tokenlist[i - 1].value = std::to_string(result);
+
+                 --i;
             }
         } 
         
