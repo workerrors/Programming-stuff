@@ -13,3 +13,6 @@ Simple diagram of the concept:
 
 <img width="713" height="307" alt="image" src="https://github.com/user-attachments/assets/2c49d4c9-b5be-4d36-b7e5-b63a0cfc23cf" />
 
+
+
+I hope to continue on this, and to learn more concepts. 
