@@ -17,10 +17,14 @@ Simple diagram of the concept at the start:
 
 I hope to continue on this, and to learn more concepts. As I continue, the previous data stated here may not necessarily apply to the code
 in the future, but can still be referenced as to how it started.
-
-
-
-
+.
+.
+.
+.
+.
+.
+.
+.
 I updated the code from the simple linear regression net, and added the sigmoid function. 
 
 <img width="935" height="449" alt="image" src="https://github.com/user-attachments/assets/8215f823-e244-4e25-9d25-56de3f8e7267" />
