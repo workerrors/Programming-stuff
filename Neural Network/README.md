@@ -9,10 +9,15 @@ I take the calculation numbers it ended up with in the final result and apply th
 random numbers, and it gave me an approximation of their value.
 
 
-Simple diagram of the concept:
+Simple diagram of the concept at the start:
 
 <img width="713" height="307" alt="image" src="https://github.com/user-attachments/assets/2c49d4c9-b5be-4d36-b7e5-b63a0cfc23cf" />
 
 
 
-I hope to continue on this, and to learn more concepts. 
+I hope to continue on this, and to learn more concepts. As I continue, the previous data stated here may not necessarily apply to the code
+in the future, but can still be referenced as to how it started.
+
+
+
+
