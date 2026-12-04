@@ -21,3 +21,8 @@ in the future, but can still be referenced as to how it started.
 
 
 
+I updated the code from the simple linear regression net, and added the sigmoid function. 
+
+<img width="935" height="449" alt="image" src="https://github.com/user-attachments/assets/8215f823-e244-4e25-9d25-56de3f8e7267" />
+
+I will be working adding ReLu to replace the sigmoid functon. 
