@@ -32,3 +32,29 @@ I updated the code from the simple linear regression net, and added the sigmoid 
 <img width="935" height="449" alt="image" src="https://github.com/user-attachments/assets/8215f823-e244-4e25-9d25-56de3f8e7267" />
 
 I will be working adding ReLu to replace the sigmoid functon. 
+
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+I made this a multi layer perceptron, and implemnted ReLu alongside the Sigmoid function.
+
+<img width="886" height="452" alt="image" src="https://github.com/user-attachments/assets/9b009c73-0d73-4276-be96-e3d4f15b1a46" />
+
+What I did learn was that the ReLu function here is necessary in order to keep the same
+error strength in order for the machine to keep learning.
+
+The Sigmoid, contrary to what I expected, is still kept for the calculation of probability. 
+
+
