@@ -74,5 +74,6 @@ The Sigmoid, contrary to what I expected, is still kept for the calculation of p
 
 I added a second set of data to the loop, and as I did painfully notice - the copy n paste work, then changing old variables to new, making sure all variables are there etc, was a pain. So I did add functions to it as well. Was a nice little ''function'' to tidy up the code as well. More readable. Alongside the need to add a function for the math, I had noticed the need to implement biases as my calculations kept flatlining in the tug and pull between the different datasets. 
 
-<img width="614" height="68" alt="image" src="https://github.com/user-attachments/assets/ee5515c2-5c17-4782-b7f7-14d1a6a58cd8" />
+<img width="896" height="471" alt="image" src="https://github.com/user-attachments/assets/f312342d-6b21-4860-9de8-d95993bd851d" />
+
 
