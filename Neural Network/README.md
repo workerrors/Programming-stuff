@@ -58,3 +58,18 @@ error strength in order for the machine to keep learning.
 The Sigmoid, contrary to what I expected, is still kept for the calculation of probability. 
 
 
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+
+I added a second set of data to the loop, and as I did painfully notice - the copy n paste work, then changing old variables to new, making sure all variables are there etc, was a pain. So I did add functions to it as well. Was a nice little ''function'' to tidy up the code as well. More readable. 
