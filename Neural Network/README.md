@@ -76,4 +76,11 @@ I added a second set of data to the loop, and as I did painfully notice - the co
 
 <img width="896" height="471" alt="image" src="https://github.com/user-attachments/assets/f312342d-6b21-4860-9de8-d95993bd851d" />
 
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
+I added a vector. Nothing major, but does open/bridge to the realm of OOP here.
