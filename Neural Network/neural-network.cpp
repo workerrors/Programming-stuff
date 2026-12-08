@@ -1,6 +1,7 @@
 #include <iostream>
 #include <cmath>
 #include <algorithm>
+#include <vector>
 
 
 double sigmoid (double x) {
@@ -84,6 +85,14 @@ double train_network(Datapoint data, double &w1, double &w2, double &w3, double 
 
 
 
+std::vector<Datapoint> data = {
+
+    {.2, .6, .4, 1},
+    {.5, .1, .9, 0 },
+
+};
+
+
 int main() 
 {
     
@@ -108,17 +117,22 @@ int main()
 
 
         for (int epoch = 0; epoch < 10000; ++epoch) {
+            for (int i=0; i < data.size(); ++i) {
+                double guess = train_network(data[i], w1, w2, w3, w4, w5, w6, w7, w8, b1, b2, b3);
+                
+                if (epoch%1000==0) {
 
-            double guess1=train_network(data1, w1, w2, w3, w4, w5, w6, w7, w8, b1, b2, b3);
-            double guess2=train_network(data2, w1, w2, w3, w4, w5, w6, w7, w8, b1, b2, b3);
+                std::cout << "Epoch: " << epoch
+                << " | data: " << i
+
+                << " | Guess: " << guess << " Target\n"
+                
+                << " | Target: " << data[i].target<< "\n";
+            }
 
 
+        
 
-        if (epoch%1000==0) {
-
-            std::cout << "Epoch: " << epoch
-                      << " | Guess1: " << guess1 << " Target1"
-                      << " | Guess2: " << guess2 << " Target2\n";
 
         }
         
@@ -140,3 +154,4 @@ int main()
 
     return 0;
 }
+
