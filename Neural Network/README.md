@@ -84,3 +84,16 @@ I added a second set of data to the loop, and as I did painfully notice - the co
 <br>
 
 I added a vector. Nothing major, but does open/bridge to the realm of OOP here.
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+I added a class, and the XOR problem. Solves the XOR problem with around 99.9% accuracy. 
+I want to try and simulate the visuals for this in the future. 
