@@ -97,3 +97,19 @@ I added a vector. Nothing major, but does open/bridge to the realm of OOP here.
 
 I added a class, and the XOR problem. Solves the XOR problem with around 99.9% accuracy. 
 I want to try and simulate the visuals for this in the future. 
+
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+
+I added a multi-class function.
+<img width="822" height="423" alt="image" src="https://github.com/user-attachments/assets/44405c70-3225-42e5-a7aa-4fa03572feff" />
+
+
+
