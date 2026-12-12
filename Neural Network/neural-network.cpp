@@ -40,10 +40,12 @@ private:
     double b1 = .5;
     double b2 = .5;
     double b3 = .5;
+    double b4 = .5;
 
     double w1 = 0.1, w2 = 0.4, w3 = -0.2; 
     double w4 = -0.3, w5 = 0.2, w6 = 0.5; 
     double w7 = 0.6, w8 = -0.1; 
+    double w9 = 0.3, w10 = 0.9;
 
 public:
     double train(Datapoint data) {
@@ -58,21 +60,40 @@ public:
 
 
 
-            double h3_final = (h1_guess * w7 + h2_guess * w8) + b3;
-            double guess = sigmoid(h3_final);
 
+
+            double score0 = (h1_guess * w7 + h2_guess * w8) + b3;
+            double score1 = (h1_guess * w9 + h2_guess * w10) + b4;
+
+            double exp0 = std::exp(score0);
+            double exp1 = std::exp(score1);
+            double sum_exp = exp0 + exp1;
+
+            double prob0 = exp0 / sum_exp;
+            double prob1 = exp1 / sum_exp;
+
+
+            double target0 = (data.target == 0.0) ? 1.0 : 0.0;
+            double target1 = (data.target == 1.0) ? 1.0 : 0.0;
             
 
-            double error = guess - data.target;
-            double output_delta = error * (guess * (1.0 - guess));
-            b3=b3-(output_delta*0.1*1.0);
+            
+            double output_delta0 = prob0 - target0;
 
 
-            double h1_error = output_delta * w7;
-            double h2_error = output_delta * w8;
+            double output_delta1 = prob1 - target1;
 
-            w7 = w7 - (output_delta * 0.1 * h1_guess);
-            w8 = w8 - (output_delta * 0.1 * h2_guess);
+
+            double h1_error = (output_delta0 * w7) + (output_delta1 * w9);
+            double h2_error = (output_delta0 * w8) + (output_delta1 * w10);
+
+            w7 = w7 - (output_delta0 * 0.1 * h1_guess);
+            w8 = w8 - (output_delta0 * 0.1 * h2_guess);
+
+            w9 = w9 - (output_delta1 * 0.1 * h1_guess);
+            w10 = w10 - (output_delta1 * 0.1 * h2_guess);
+
+            
 
             
 
@@ -95,10 +116,11 @@ public:
 
             b1=b1-(h1_error * 0.1*1.0*relu_h1);
             b2=b2-(h2_error * 0.1*1.0*relu_h2);
+            b3=b3-(output_delta0 * 0.1 * 1.0);
+            b4=b4-(output_delta1 * 0.1 * 1.0);
 
 
-
-    return guess;
+    return prob1;
     }
 
 public:
@@ -111,10 +133,22 @@ public:
             double h2_guess = relu(h2_sum);
 
 
-            double h3_final = (h1_guess * w7 + h2_guess * w8) + b3;
-            double guess = sigmoid(h3_final);
+            double score0 = (h1_guess * w7 + h2_guess * w8) + b3;
+            double score1 = (h1_guess * w9 + h2_guess * w10) + b4;
 
-        return guess;
+
+            double exp0 = std::exp(score0);
+            double exp1 = std::exp(score1);
+            double sum_exp = exp0 + exp1;
+
+            double prob0 = exp0 / sum_exp;
+            double prob1 = exp1 / sum_exp;
+
+
+            prob0 = exp0 / sum_exp;
+            prob1 = exp1 / sum_exp;
+
+        return prob1;
         }
 
 
