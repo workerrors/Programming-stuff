@@ -112,4 +112,16 @@ I added a multi-class function.
 <img width="822" height="423" alt="image" src="https://github.com/user-attachments/assets/44405c70-3225-42e5-a7aa-4fa03572feff" />
 
 
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
 
+I implemented medical diagnoses capabilities - a simple healthy or infected scale - to the learning curve. 
+Takes input of fever count, heart rate, and blood cell count, then presents the probability of it either being an infection or healthy. 
+Takes answers within the scope of 0-1. For example, 0.0047 or 0.5. 
