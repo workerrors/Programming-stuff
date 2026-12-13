@@ -24,11 +24,16 @@ struct Datapoint {
 
 
 std::vector<Datapoint> data = {
+    // not infected
+    {0.1, 0.2, 0.1, 0.0}, // fever
+    {0.2, 0.1, 0.2, 0.0}, // heart rate
+    {0.0, 0.3, 0.1, 0.0}, // bloodcell count
 
-    {0.0, 0.0, 0.0, 0.0}, // Input 1, Input 2, Dummy Input 3, Target 0
-    {0.0, 1.0, 0.0, 1.0}, // Target 1
-    {1.0, 0.0, 0.0, 1.0}, // Target 1
-    {1.0, 1.0, 0.0, 0.0}  // Target 0
+    // infected
+    {0.9, 0.8, 0.9, 1.0}, // fever
+    {0.8, 0.9, 0.8, 1.0}, // heart rate
+    {1.0, 0.7, 0.9, 1.0} // bloodcell count
+
 
 };
 
@@ -187,19 +192,42 @@ int main()
         }
         
     }
+    std::cout << "Medical Diagnosis" << "\n";
+    double f, hr, wbc;
 
-        std::cout << "0 XOR 0: " << my_net.predict(0.0, 0.0, 0.0) << "\n";
-        std::cout << "0 XOR 1: " << my_net.predict(0.0, 1.0, 0.0) << "\n";
-        std::cout << "1 XOR 0: " << my_net.predict(1.0, 0.0, 0.0) << "\n";
-        std::cout << "1 XOR 1: " << my_net.predict(1.0, 1.0, 0.0) << "\n";
+    while (true) {
+        std::cout << "Enter fever (0-1): ";
+        std::cin >> f;
+            
         
+        std::cout << "Enter heart rate (0-1): ";
+        std::cin >> hr;
         
-        double final_prediction = my_net.predict(0.8, 0.6, 0.3);
+        std::cout << "Enter bloodcell count (0-1): ";
+        std::cin >> wbc;
 
-        std::cout << "Final guess: " << final_prediction << std::endl;
 
     
+        if (std::cin.fail()) {
+            std::cout << "Invalid input! Please use a period (.) for decimals.\n";
+            std::cin.clear(); 
+            std::cin.ignore(10000, '\n'); 
+            continue; 
+        }
 
+        double prob_infection = my_net.predict(f, hr, wbc);
+        double prob_healthy = 1.0 - prob_infection;
+
+        std::cout << "Health results: \n";
+        std::cout << "Healthy: " << (prob_healthy * 100) << "%\n";
+        std::cout << "Infection: " << (prob_infection * 100) << "%\n\n";
+
+
+
+
+    }
+
+        
 
     return 0;
 }
