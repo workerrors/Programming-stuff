@@ -125,3 +125,8 @@ I added a multi-class function.
 I implemented medical diagnoses capabilities - a simple healthy or infected scale - to the learning curve. 
 Takes input of fever count, heart rate, and blood cell count, then presents the probability of it either being an infection or healthy. 
 Takes answers within the scope of 0-1. For example, 0.0047 or 0.5. 
+
+
+
+
+Test 
