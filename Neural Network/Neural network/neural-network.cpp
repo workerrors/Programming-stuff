@@ -42,33 +42,31 @@ std::vector<Datapoint> data = {
 class neuralnetwork
 {
 private:
-    double b1 = .5;
-    double b2 = .5;
-    double b3 = .5;
-    double b4 = .5;
 
-    double w1 = 0.1, w2 = 0.4, w3 = -0.2; 
-    double w4 = -0.3, w5 = 0.2, w6 = 0.5; 
-    double w7 = 0.6, w8 = -0.1; 
-    double w9 = 0.3, w10 = 0.9;
+    std::vector<double> weights = {.1, .4, -0.2, -0.3, .2, .5};
+
+    std::vector<double> hidden_weights = {.6, -0.1, .3, .9};
+
+    std::vector<double> bias = {.5,.5 ,.5, .5};
+
 
 public:
     double train(Datapoint data) {
-        double h1_sum = (data.input * w1 + data.input2 * w2 + data.input3  * w3) + b1;
+        double h1_sum = (data.input * weights[0] + data.input2 * weights[1] + data.input3  * weights[2]) + bias[0];
             double h1_guess = relu(h1_sum);
             
 
 
 
-            double h2_sum = (data.input * w4 + data.input2 * w5 + data.input3 * w6) + b2;
+            double h2_sum = (data.input * weights[3] + data.input2 * weights[4] + data.input3 * weights[5]) + bias[1];
             double h2_guess = relu(h2_sum);
 
 
 
 
 
-            double score0 = (h1_guess * w7 + h2_guess * w8) + b3;
-            double score1 = (h1_guess * w9 + h2_guess * w10) + b4;
+            double score0 = (h1_guess * hidden_weights[0] + h2_guess * hidden_weights[1]) + bias[2];
+            double score1 = (h1_guess * hidden_weights[2] + h2_guess * hidden_weights[3]) + bias[3];
 
             double exp0 = std::exp(score0);
             double exp1 = std::exp(score1);
@@ -89,14 +87,14 @@ public:
             double output_delta1 = prob1 - target1;
 
 
-            double h1_error = (output_delta0 * w7) + (output_delta1 * w9);
-            double h2_error = (output_delta0 * w8) + (output_delta1 * w10);
+            double h1_error = (output_delta0 * hidden_weights[0]) + (output_delta1 * hidden_weights[2]);
+            double h2_error = (output_delta0 * hidden_weights[1]) + (output_delta1 * hidden_weights[3]);
 
-            w7 = w7 - (output_delta0 * 0.1 * h1_guess);
-            w8 = w8 - (output_delta0 * 0.1 * h2_guess);
+            hidden_weights[0] = hidden_weights[0] - (output_delta0 * 0.1 * h1_guess);
+            hidden_weights[1] = hidden_weights[1] - (output_delta0 * 0.1 * h2_guess);
 
-            w9 = w9 - (output_delta1 * 0.1 * h1_guess);
-            w10 = w10 - (output_delta1 * 0.1 * h2_guess);
+            hidden_weights[2] = hidden_weights[2] - (output_delta1 * 0.1 * h1_guess);
+            hidden_weights[3] = hidden_weights[3] - (output_delta1 * 0.1 * h2_guess);
 
             
 
@@ -111,18 +109,18 @@ public:
             double relu_h2 = (h2_guess>0.0) ? 1.0 : 0.0;
 
             
-            w1 = w1 - (h1_error * 0.1 * data.input * relu_h1);
-            w2 = w2 - (h1_error * 0.1 * data.input2 * relu_h1);
-            w3 = w3 - (h1_error * 0.1 * data.input3 * relu_h1);
+            weights[0] = weights[0] - (h1_error * 0.1 * data.input * relu_h1);
+            weights[1] = weights[1] - (h1_error * 0.1 * data.input2 * relu_h1);
+            weights[2] = weights[2] - (h1_error * 0.1 * data.input3 * relu_h1);
 
-            w4 = w4 - (h2_error * 0.1 * data.input * relu_h2);
-            w5 = w5 - (h2_error * 0.1 * data.input2 * relu_h2);
-            w6 = w6 - (h2_error * 0.1 * data.input3 * relu_h2);
+            weights[3] = weights[3] - (h2_error * 0.1 * data.input * relu_h2);
+            weights[4] = weights[4] - (h2_error * 0.1 * data.input2 * relu_h2);
+            weights[5] = weights[5] - (h2_error * 0.1 * data.input3 * relu_h2);
 
-            b1=b1-(h1_error * 0.1*1.0*relu_h1);
-            b2=b2-(h2_error * 0.1*1.0*relu_h2);
-            b3=b3-(output_delta0 * 0.1 * 1.0);
-            b4=b4-(output_delta1 * 0.1 * 1.0);
+            bias[0]=bias[0]-(h1_error * 0.1*1.0*relu_h1);
+            bias[1]=bias[1]-(h2_error * 0.1*1.0*relu_h2);
+            bias[2]=bias[2]-(output_delta0 * 0.1 * 1.0);
+            bias[3]=bias[3]-(output_delta1 * 0.1 * 1.0);
 
 
     return prob1;
@@ -130,16 +128,16 @@ public:
 
 public:
         double predict(double new_input1, double new_input2, double new_input3) {
-            double h1_sum = (new_input1 * w1 + new_input2 * w2 + new_input3  * w3) + b1;
+            double h1_sum = (new_input1 * weights[0] + new_input2 * weights[1] + new_input3  * weights[2]) + bias[0];
             double h1_guess = relu(h1_sum);
 
 
-            double h2_sum = (new_input1 * w4 + new_input2 * w5 + new_input3 * w6) + b2;
+            double h2_sum = (new_input1 * weights[3] + new_input2 * weights[4] + new_input3 * weights[5]) + bias[1];
             double h2_guess = relu(h2_sum);
 
 
-            double score0 = (h1_guess * w7 + h2_guess * w8) + b3;
-            double score1 = (h1_guess * w9 + h2_guess * w10) + b4;
+            double score0 = (h1_guess * hidden_weights[0] + h2_guess * hidden_weights[1]) + bias[2];
+            double score1 = (h1_guess * hidden_weights[2] + h2_guess * hidden_weights[3]) + bias[3];
 
 
             double exp0 = std::exp(score0);
