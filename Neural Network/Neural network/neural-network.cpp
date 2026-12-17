@@ -144,12 +144,7 @@ public:
             double exp1 = std::exp(score1);
             double sum_exp = exp0 + exp1;
 
-            double prob0 = exp0 / sum_exp;
             double prob1 = exp1 / sum_exp;
-
-
-            prob0 = exp0 / sum_exp;
-            prob1 = exp1 / sum_exp;
 
         return prob1;
         }
