@@ -1,7 +1,5 @@
-#include <cstdlib>
-#include <iomanip>
+
 #include <iostream>
-#include <string>
 
 int main(int argc, char *argv[]) 
 {
